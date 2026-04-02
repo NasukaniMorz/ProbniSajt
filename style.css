@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*::selection{
+    background-color: greenyellow;
+    color: #000;
+}
+
+body {
+    background-image: url(img/fog_nature_landscape_field_forest-233.jpg!d);
+    background-size: cover;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+body::before{
+    content: '';
+    position: fixed;        /* covers the whole screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* black overlay, 0.4 = 40% dark */
+    z-index: 0;             /* behind everything */
+}
+
+header {
+    padding: 10px 0;        /* only top/bottom padding, no left/right */
+    color: #fff;
+    width: 100%;
+    position: sticky;
+    top: 0;                 /* stick to the very top of the screen */
+    z-index: 100;           /* stay on top of everything else */
+    font-size: 1.3rem;
+}
+
+/* merged header a and nav > a since they were identical */
+header a, nav > a {
+    font-size: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    flex: 1;        
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* logo left, links middle, search right */
+    margin: 0 auto;                 /* centers the nav horizontally */
+    width: 90%;
+    padding: 0 2rem;                /* balanced padding on both sides */
+    background-color: rgba(128, 128, 128, 0.185); /* semi-transparent background */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);      /* shadow around nav */
+    border-radius: 50px;            /* fully rounded corners */
+}
+
+nav > ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    padding: 15px;
+    cursor: pointer;
+    /* nema margine, flex: 1 na logo i form ce ga centrirati */
+}
+
+nav > ul > li {
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    position: relative; /* needed for the underline to position itself */
+}
+
+/* animated underline */
+nav > ul > li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;           /* starts at 0 (invisible) */
+    height: 2px;
+    background-color: greenyellow;
+    transition: width 0.3s ease; /* animates the width */
+}
+
+/* on hover, expand the underline to full width left to right */
+nav > ul > li:hover::after {
+    width: 100%;
+}
+
+/* change color on hover for both li and a tags inside */
+nav > ul > li:hover,
+nav > ul > li > a:hover {
+    color: greenyellow;
+    transition: color 0.3s ease; /* smooth color change */
+}
+
+nav > ul > li > a {
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+nav form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 250px;
+    justify-content: flex-end;
+    flex: 1;            /* zauzima jednako mesta kao i logo */
+}
+
+nav form input {
+    padding: 8px 40px 8px 15px; /* right padding makes room for the icon */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* soft glowing border */
+    outline: none;              /* removes default blue outline on click */
+    border-radius: 50px;        /* fully rounded corners */
+    background: rgba(255, 255, 255, 0.15); /* frosted glass background */
+    backdrop-filter: blur(8px); /* the actual blur effect */
+    color: #fff;
+    font-size: 1rem;
+    width: 200px;               /* starts smaller, grows on focus */
+    transition: width 0.3s ease, border 0.3s ease; /* smooth expand on focus */
+}
+
+/* placeholder text color */
+nav form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* when clicked, expand slightly and brighten border */
+nav form input:focus {
+    width: 250px;               /* same as form width */
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* position the icon inside the input on the right */
+nav form i {
+    position: absolute;
+    right: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.3s ease; /* smooth color change on hover */
+}
+
+nav form i:hover {
+    color: #fff;
+}
+
+section {
+    position: relative;
+    z-index: 1;     /* stays above the overlay */
+}
+
+
+.hero{
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;    
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.hero h1{
+    font-size: 6rem;
+}
+
+#aboutMeBtn{
+    padding: 20px;
+    font-size: 1.5rem;
+    border: solid #fff 2px;
+    outline: none;
+    border-radius: 40px;
+    background-color: rgba(128, 128, 128, 0.7);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#aboutMeBtn:hover{
+    background-color: greenyellow;
+    color: #000;
+}
